@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Analytics Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e2e8f0;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .neon-blue {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        .neon-purple {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+        .pulse-green {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .glass {
+            background: rgba(20, 20, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const AccessPortal = ({ onUnlock }) => {
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (password === 'MY_SECRET_2026') {
+                    onUnlock();
+                } else {
+                    setError('Access Denied. Invalid credentials.');
+                    setPassword('');
+                }
+            };
+
+            return (
+                <div className="fixed inset-0 bg-gradient-to-br from-black via-purple-900/50 to-blue-900/50 flex items-center justify-center z-50 backdrop-blur-sm">
+                    <div className="glass p-12 rounded-3xl w-full max-w-md mx-8 neon-blue border border-blue-500/30">
+                        <div className="text-center mb-12">
+                            <div className="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl mx-auto mb-6 flex items-center justify-center text-3xl font-bold neon-blue">
+                                🔐
+                            </div>
+                            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent mb-4">
+                                Access Portal
+                            </h1>
+                            <p className="text-gray-400 text-lg">Social Media Analytics Tool</p>
+                        </div>
+                        
+                        <form onSubmit={handleSubmit} className="space-y-6">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-300 mb-3">Enter Access Code</label>
+                                <input
+                                    type="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="w-full px-5 py-4 bg-black/50 border border-blue-500/30 rounded-2xl text-lg mono backdrop-blur-sm focus:ring-4 focus:ring-blue-500/30 focus:border-blue-500 transition-all duration-300"
+                                    placeholder="Enter 12-character code..."
+                                    maxLength="12"
+                                />
+                            </div>
+                            {error && (
+                                <div className="p-4 bg-red-500/20 border border-red-500/40 rounded-2xl backdrop-blur-sm">
+                                    <p className="text-red-300 mono text-sm">{error}</p>
+                                </div>
+                            )}
+                            <button
+                                type="submit"
+                                className="w-full py-4 px-8 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-lg font-bold rounded-2xl neon-blue transition-all duration-300 hover:scale-105 backdrop-blur-sm border border-blue-500/30"
+                            >
+                                UNLOCK DASHBOARD
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        const Sidebar = () => (
+            <div className="glass h-screen w-20 flex flex-col py-8 space-y-6 fixed left-0 top-0 z-40 border-r border-blue-500/20">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl mx-auto flex items-center justify-center neon-blue mb-12">
+                    📊
+                </div>
+                <div className="space-y-2">
+                    <button className="w-12 h-12 bg-blue-500/20 hover:bg-blue-500/40 rounded-xl mx-auto flex items-center justify-center transition-all duration-300 group relative">
+                        <span className="text-xl">📸</span>
+                        <span className="absolute left-full ml-3 px-3 py-2 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap">
+                            Instagram Stats
+                        </span>
+                    </button>
+                    <button className="w-12 h-12 bg-red-500/20 hover:bg-red-500/40 rounded-xl mx-auto flex items-center justify-center transition-all duration-300 group relative">
+                        <span className="text-xl">🎥</span>
+                        <span className="absolute left-full ml-3 px-3 py-2 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap">
+                            YouTube Stats
+                        </span>
+                    </button>
+                </div>
+            </div>
+        );
+
+        const SafetyMonitor = () => {
+            const [time, setTime] = useState(0);
+            
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    setTime(prev => (prev + 1) % 100);
+                }, 1000);
+                return () => clearInterval(interval);
+            }, []);
+
+            return (
+                <div className="glass p-8 rounded-3xl border border-green-500/30 neon-blue">
+                    <h3 className="text-lg font-semibold text-green-400 mb-6 flex items-center">
+                        <span className="w-3 h-3 bg-green-400 rounded-full pulse-green mr-3"></span>
+                        Safety Monitor - Connected
+                    </h3>
+                    <div className="grid grid-cols-2 gap-8">
+                        <div>
+                            <p className="text-sm text-gray-400 mono uppercase tracking-wider mb-2">Daily Limit</p>
+                            <div className="text-3xl font-bold text-green-400 mono">{time}/100 actions</div>
+                        </div>
+                        <div>
+                            <p className="text-sm text-gray-400 mono uppercase tracking-wider mb-2">Status</p>
+                            <div className="text-xl font-bold bg-green-500/20 px-4 py-2 rounded-xl border border-green-500/30">
+                                Safe Mode Active
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const GrowthChart = () => {
+            const data = [
+                { name: '00:00', value: 20 },
+                { name: '04:00', value: 35 },
+                { name: '08:00', value: 28 },
+                { name: '12:00', value: 45 },
+                { name: '16:00', value: 52 },
+                { name: '20:00', value: 48 },
+                { name: '24:00', value: 65 }
+            ];
+
+            return (
+                <div className="glass p-8 rounded-3xl border border-purple-500/30 neon-purple">
+                    <h3 className="text-xl font-bold mb-6 flex items-center">
+                        <span className="w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded mr-3"></span>
+                        Growth over 24h
+                    </h3>
+                    <div style={{ height: '300px', width: '100%' }}>
+                        <Recharts.ResponsiveContainer>
+                            <Recharts.AreaChart data={data}>
+                                <Recharts.Area 
+                                    type="monotone" 
+                                    dataKey="value" 
+                                    stroke="#3B82F6" 
+                                    fill="url(#gradient)"
+                                    strokeWidth={3}
+                                />
+                                <Recharts.XAxis dataKey="name" stroke="#94A3B8" fontSize={12} />
+                                <Recharts.YAxis stroke="#94A3B8" fontSize={12} />
+                                <Recharts.Tooltip />
+                                <Recharts.Defs>
+                                    <Recharts.LinearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
+                                        <Recharts.Stop offset="0" stopColor="#3B82F6" stopOpacity={0.4}/>
+                                        <Recharts.Stop offset="1" stopColor="#A855F7" stopOpacity={0.1}/>
+                                    </Recharts.LinearGradient>
+                                </Recharts.Defs>
+                            </Recharts.AreaChart>
+                        </Recharts.ResponsiveContainer>
+                    </div>
+                </div>
+            );
+        };
+
+        const TerminalLog = () => {
+            const [logs, setLogs] = useState([
+                "[System]: Initializing analytics engine...",
+                "[System]: Safety protocols active",
+                "[System]: Waiting for random delay... (47s)",
+                "[Action]: Next cycle in 12 minutes",
+                "[System]: Connected to Instagram API ✓",
+                "[System]: Connected to YouTube API ✓"
+            ]);
+
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    const newLogs = [
+                        ...logs.slice(-5),
+                        `[${new Date().toLocaleTimeString()}] [System]: Processing batch ${Math.floor(Math.random() * 100)}...`
+                    ];
+                    setLogs(newLogs);
+                }, 4000);
+                return () => clearInterval(interval);
+            }, [logs]);
+
+            return (
+                <div className="glass p-6 rounded-3xl border border-gray-700/50 h-80 overflow-hidden">
+                    <div className="flex items-center mb-6">
+                        <div className="w-3 h-3 bg-green-400 rounded-full mr-3 pulse-green"></div>
+                        <span className="text-sm font-bold text-green-400 mono uppercase tracking-wider">Live Terminal</span>
+                    </div>
+                    <div className="h-64 overflow-y-auto space-y-2 pr-2">
+                        {logs.map((log, i) => (
+                            <div key={i} className="text-sm mono text-gray-300 leading-relaxed">
+                                {log}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const Dashboard = () => (
+            <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-purple-900/20 p-6">
+                <Sidebar />
+                <div className="ml-20">
+                    <div className="max-w-7xl mx-auto space-y-8">
+                        <div className="glass p-8 rounded-3xl border border-blue-500/20">
+                            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                Social Media Analytics Dashboard
+                            </h1>
+                            <p className="text-gray-400 mt-4">Real-time monitoring and automated growth systems active</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <SafetyMonitor />
+                            <GrowthChart />
+                        </div>
+
+                        <TerminalLog />
+                    </div>
+                </div>
+            </div>
+        );
+
+        const App = () => {
+            const [unlocked, setUnlocked] = useState(false);
+
+            return (
+                <div className="h-screen overflow-hidden">
+                    {!unlocked ? (
+                        <AccessPortal onUnlock={() => setUnlocked(true)} />
+                    ) : (
+                        <Dashboard />
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
